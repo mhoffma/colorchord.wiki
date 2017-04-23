@@ -1,7 +1,8 @@
 The build is actually really simple, it doesn't even create objects just compiles everything in one shot calling xtensa's gcc on the source and libraries all at once.
 
-The make file
-'''
+The make file has a set of tools for building and flashing the system.
+
+```
 Usage: make [command] [VARIABLES]
 
 all....... Build the binaries
@@ -21,4 +22,17 @@ usbweb ... Burn webpage by PRE-RELEASE USB loader (will probably change)
 
 
 More commands: all, clean, purge, dumprom
-'''
+```
+
+* make includes user.cfg which is where you can configure many things.  I'm making note of the things I needed to change as an example:
+
+```
+PORT  = /dev/ttyUSB4    # could also be /dev/ttyACM0
+FWBURNFLAGS  = -b 460800
+```
+
+* make burn
+will put the newly created image into your ESP flash.
+
+* make burnweb
+will put the web content on to the flash as well.
